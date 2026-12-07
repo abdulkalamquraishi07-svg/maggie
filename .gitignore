@@ -1,0 +1,31 @@
+# secrets
+.env
+google_credentials.json
+google_token.json
+
+# personal data: memories, contacts, drafts, permissions, documents index, browser logins
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+permissions.json
+ui_state.json
+browser_profile/
+tasks_output/
+
+# voices: the cloned voice sample and wake-word recordings of your own voice
+voices/*.wav
+voices/*.mp3
+voices/wake/
+
+# personal media
+*.mp4
+*.mov
+*.m4a
+
+# generated
+.venv/
+__pycache__/
+*.pyc
+cache/
+*.log

@@ -1,0 +1,226 @@
+{
+  "_about": "Which tools to send to the AI for a request. A group is picked when the request contains one of its keywords, or is similar to one of its examples. Add your own phrases here; no code changes needed. If nothing matches, Maggie sends every tool, so new sentences still work.",
+  "always": ["web_answer", "remember", "forget", "open_app", "request_permission"],
+  "groups": {
+    "devices": {
+      "tools": ["bluetooth", "wifi", "open_settings", "set_volume"],
+      "keywords": ["bluetooth", "blutooth", "bt", "speaker", "speakers", "headphone", "headphones", "earphone",
+                   "earphones", "earbuds", "airpods", "buds", "pair", "connect", "wifi", "wi-fi", "wi fi",
+                   "internet", "network", "hotspot", "settings", "setting", "brightness", "display", "battery",
+                   "wallpaper", "update",
+                   "ब्लूटूथ", "स्पीकर", "वाईफाई", "इंटरनेट", "सेटिंग"],
+      "examples": ["turn on bluetooth", "connect my bluetooth speaker", "play it on my speaker", "bluetooth on karo",
+                   "is wifi on", "wifi band karo", "open bluetooth settings", "reduce the brightness",
+                   "ब्लूटूथ चालू करो"]
+    },
+    "health": {
+      "tools": ["laptop_health", "ai_usage", "close_window", "list_windows"],
+      "keywords": ["token", "tokens", "quota", "free limit", "ai limit", "usage", "limit left", "credits",
+                   "battery", "charge", "charging", "charger", "ram", "memory", "cpu", "processor", "disk", "storage",
+                   "space left", "free space", "slow", "hang", "hanging", "lag", "laggy", "heating", "hot",
+                   "temperature", "performance", "health", "gpu", "graphics", "task manager",
+                   "बैटरी", "चार्ज", "स्लो", "धीमा", "गरम", "स्टोरेज"],
+      "examples": ["how much battery is left", "why is my laptop slow", "how much space is left on d drive",
+                   "which app is using the most memory", "laptop bahut slow hai", "battery kitni hai",
+                   "बैटरी कितनी है"]
+    },
+    "writing": {
+      "tools": ["fix_writing"],
+      "keywords": ["fix this", "fix it", "fix my writing", "fix the grammar", "fix grammar", "grammar", "spelling",
+                   "proofread", "rewrite", "rephrase", "reword", "make it formal", "more formal", "make it professional",
+                   "more professional", "make it polite", "more polite", "make it shorter", "shorter", "make it longer",
+                   "make it friendly", "correct this", "correct it", "improve this", "polish", "theek karo",
+                   "sahi karo", "sudhaar", "सही करो", "ठीक करो", "सुधारो"],
+      "examples": ["fix this", "make this more formal", "correct the spelling in this", "rewrite this to sound polite",
+                   "is message ko formal bana do", "isko theek karo"]
+    },
+    "filetools": {
+      "tools": ["merge_pdfs", "photos_to_pdf", "shrink_photos", "search_files", "find_folder", "list_directory"],
+      "keywords": ["merge", "combine", "join these", "pdfs", "shrink", "compress", "reduce the size", "reduce size",
+                   "resize", "make smaller", "smaller", "photos to pdf", "images to pdf", "into a pdf", "into one pdf",
+                   "make a pdf", "convert to pdf", "kb", "jod do", "chhota karo", "pdf bana do", "पीडीएफ", "छोटा"],
+      "examples": ["merge these pdfs", "combine my resume and cover letter into one pdf", "shrink these photos under 200 kb",
+                   "make a pdf of these photos", "in photos ki pdf bana do", "reduce the size of this photo"]
+    },
+    "linkedin": {
+      "tools": ["linkedin_post_now", "revise_linkedin_post", "show_linkedin_post", "set_linkedin_posts",
+                "linkedin_post_settings", "stop_linkedin_posts", "remake_linkedin_poster", "set_linkedin_poster"],
+      "keywords": ["linkedin", "linked in", "linkedin post", "post for linkedin", "daily post", "draft post",
+                   "my post", "the post", "write a post", "make a post", "new post", "post shorter", "post longer",
+                   "post idea", "post banao", "poster", "posters", "carousel", "slides", "ppt", "powerpoint",
+                   "लिंक्डइन", "पोस्टर"],
+      "examples": ["make a LinkedIn post", "write a LinkedIn post about Bedrock AgentCore", "make the post shorter",
+                   "show my LinkedIn post", "send my LinkedIn post at 8 am", "stop the daily LinkedIn posts",
+                   "linkedin post banao", "make the poster again", "put my full name on the posters",
+                   "make the slides headline shorter", "poster dobara banao"]
+    },
+    "apply": {
+      "tools": ["prepare_application", "update_application", "my_applications", "set_resume", "show_job_digest"],
+      "keywords": ["apply", "applying", "application", "applications", "applied", "cover letter", "help me apply",
+                   "my resume", "as my resume", "interview", "rejected", "job offer", "got an offer", "use what i copied",
+                   "what i copied", "copied the description", "apply karo", "apply kar", "आवेदन"],
+      "examples": ["help me apply to number 3", "prepare the application for the Infosys job", "I applied to EY",
+                   "where have I applied this week", "I got an interview at Infosys", "use what I copied",
+                   "use Downloads resume.pdf as my resume"]
+    },
+    "jobs": {
+      "tools": ["set_job_digest", "job_digest_now", "job_digest_status", "stop_job_digest", "show_job_digest"],
+      "keywords": ["job digest", "jobs", "job alert", "job alerts", "job openings", "openings", "job search",
+                   "vacancy", "vacancies", "hiring", "naukri", "नौकरी", "jobs bhejo"],
+      "examples": ["send me AI engineer jobs in Hyderabad every morning", "job digest now", "stop my job digest",
+                   "what jobs are you looking for", "naukri ki list bhejo"]
+    },
+    "clipboard": {
+      "tools": ["read_clipboard", "copy_to_clipboard"],
+      "keywords": ["clipboard", "copied", "i copied", "what i copied", "copy this", "copy it", "copy karo",
+                   "paste", "kiya copy", "jo copy", "कॉपी"],
+      "examples": ["summarise what I copied", "translate the text I copied", "copy that to the clipboard",
+                   "maine jo copy kiya woh padho", "जो मैंने कॉपी किया वो पढ़ो"]
+    },
+    "timers": {
+      "tools": ["set_timer", "set_alarm", "list_timers", "cancel_timer"],
+      "keywords": ["timer", "timers", "alarm", "alarms", "wake me", "countdown", "pomodoro", "minutes", "seconds",
+                   "baje uthana", "uthana", "alarm laga", "टाइमर", "अलार्म", "उठाना"],
+      "examples": ["set a timer for 10 minutes", "wake me up at 7", "alarm for 6 30 every weekday",
+                   "cancel the tea timer", "how long is left on my timer", "10 minute ka timer lagao",
+                   "subah 7 baje ka alarm lagao", "सुबह सात बजे का अलार्म लगाओ"]
+    },
+    "messages": {
+      "tools": ["whatsapp_send", "whatsapp_draft", "save_contact", "copy_to_clipboard", "draft_email", "type_text",
+                "send_task_report"],
+      "keywords": ["whatsapp", "message", "msg", "send", "chat", "text him", "text her", "tell him", "tell her", "write a",
+                   "write to", "reply to", "reply", "draft", "compose", "number is", "contact", "likh do", "likho",
+                   "bhej", "bol do", "व्हाट्सएप", "मैसेज", "लिखो", "भेज"],
+      "examples": ["send a whatsapp to rahul that I'll be late", "open whatsapp search farhan and send him hi",
+                   "text farhan how are you", "farhan ko whatsapp pe hi bhej do",
+                   "write a message to my boss asking for leave",
+                   "reply to mom saying I reached", "rahul's number is 98765 43210", "write a happy birthday wish",
+                   "rahul ko message karo ki main late hoon", "मम्मी को मैसेज लिखो कि मैं पहुँच गया"]
+    },
+    "screen_read": {
+      "tools": ["read_screen", "describe_screen", "list_windows", "send_screenshot"],
+      "keywords": ["screen", "on my screen", "this window", "this page", "this error", "read this", "what does this",
+                   "what is this", "look at", "see this", "photo", "picture", "image", "chart", "dikh", "dekho",
+                   "screen par", "स्क्रीन", "देखो", "पढ़ो"],
+      "examples": ["what's on my screen", "read this error for me", "summarise this window", "what is in this photo",
+                   "which button should I click", "screen pe kya likha hai", "स्क्रीन पर क्या लिखा है"]
+    },
+    "bigtask": {
+      "tools": ["start_task", "task_status", "task_result", "cancel_task", "send_task_report"],
+      "keywords": ["research", "report", "summary", "compare", "comparison", "gather", "prepare a report", "make a report", "write a report",
+                   "find the best", "look up and", "shortlist", "options", "in the background", "take your time",
+                   "detailed", "analyse", "analyze", "survey", "research karo", "compare karo", "report banao",
+                   "रिसर्च", "तुलना", "रिपोर्ट"],
+      "examples": ["research the best 5 phones under 30000 and compare them", "find top laptops and email me a report",
+                   "compare 4 health insurance plans and summarise the differences", "research and write a report on X",
+                   "gather reviews of the iphone and samsung and compare", "how's my task going", "cancel the task",
+                   "read me the result of my research task", "best 5 phones dhundo aur compare karke report bhejo"]
+    },
+    "documents": {
+      "tools": ["ask_documents", "index_documents", "open_path"],
+      "keywords": ["document", "documents", "my pdf", "pdf", "resume", "cv", "offer letter", "agreement", "contract",
+                   "invoice", "bill", "notes", "my notes", "certificate", "policy", "according to", "in my files",
+                   "दस्तावेज़", "डॉक्यूमेंट"],
+      "examples": ["what does my offer letter say about notice period", "how much is the rent in my rent agreement",
+                   "what skills are on my resume", "find the invoice amount from amazon", "index my documents folder",
+                   "mere resume mein kya likha hai"]
+    },
+    "apps": {
+      "tools": ["open_app", "open_url", "web_search", "set_volume", "set_mute", "media_control"],
+      "keywords": ["open", "launch", "start", "run", "chalu", "kholo", "khol", "volume", "awaaz", "aawaz", "sound",
+                   "mute", "unmute", "louder", "quieter", "softer", "pause", "resume", "next", "previous", "skip",
+                   "google", "search", "website", "site", "link", "url", "browser", "chrome", "edge", "brave",
+                   "notepad", "calculator", "settings", "spotify", "whatsapp",
+                   "खोलो", "खोल", "चालू", "आवाज़", "आवाज", "वॉल्यूम", "म्यूट", "सर्च"],
+      "examples": ["open chrome", "can you start notepad for me", "launch spotify", "turn the volume up",
+                   "make it louder", "volume 40 kar do", "awaaz kam karo", "mute the sound", "next song",
+                   "pause the music", "search google for cheap flights", "open youtube.com",
+                   "whatsapp kholo", "क्रोम खोलो", "आवाज़ बढ़ाओ"]
+    },
+    "music": {
+      "tools": ["play_music", "media_control", "set_volume"],
+      "keywords": ["play", "song", "songs", "music", "gaana", "gana", "gaane", "sunao", "bajao", "youtube", "singer",
+                   "album", "playlist", "track", "lofi", "bollywood",
+                   "गाना", "गाने", "बजाओ", "सुनाओ", "संगीत", "म्यूजिक"],
+      "examples": ["play tum hi ho", "play some arijit singh", "koi romantic gaana bajao", "put on some lofi music",
+                   "I want to listen to old hindi songs", "play my favourite singer", "मेरा पसंदीदा गाना बजाओ"]
+    },
+    "info": {
+      "tools": ["get_weather", "get_news", "web_answer", "web_search"],
+      "keywords": ["weather", "mausam", "temperature", "rain", "baarish", "barish", "forecast", "hot", "cold",
+                   "news", "khabar", "headline", "headlines", "price", "rate", "score", "match", "cricket",
+                   "who", "what", "when", "where", "why", "how", "kaun", "kya", "kab", "kahan", "kyun", "kitna",
+                   "मौसम", "बारिश", "तापमान", "ख़बर", "खबर", "समाचार", "कौन", "क्या", "कब", "कहाँ", "क्यों", "कितना"],
+      "examples": ["what's the weather like", "will it rain tomorrow in mumbai", "aaj mausam kaisa hai",
+                   "any news about cricket", "latest headlines", "who won the match yesterday",
+                   "what is the price of gold today", "who is the prime minister of india",
+                   "दिल्ली में मौसम कैसा है", "आज की ताज़ा ख़बरें"]
+    },
+    "files": {
+      "tools": ["allowed_folders", "list_directory", "search_files", "find_folder", "read_text_file", "open_path"],
+      "keywords": ["file", "files", "folder", "folders", "movie", "movies", "film", "films", "video", "videos",
+                   "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "document",
+                   "documents", "doc", "pdf", "excel", "word", "ppt", "resume", "cv", "download", "downloads",
+                   "desktop", "drive", "find", "dhundo", "dhoondo", "read", "show me", "where is",
+                   "फ़ाइल", "फाइल", "फ़ोल्डर", "फोल्डर", "फ़िल्म", "फिल्म", "मूवी", "वीडियो", "फोटो", "तस्वीर", "ढूंढो", "ढूँढो"],
+      "examples": ["find my movies", "which films do I have", "play the movie vibe", "show me my photos",
+                   "where is my resume", "open the pdf I downloaded", "what's in my downloads folder",
+                   "d drive mein kya hai", "meri movies dikhao", "mera resume dhundo", "मेरी फ़िल्में दिखाओ"]
+    },
+    "files_write": {
+      "tools": ["create_text_file", "search_files"],
+      "keywords": ["create", "save", "note", "notes", "write down", "make a file", "new file", "bana do", "likh lo",
+                   "नोट", "सेव", "बनाओ"],
+      "examples": ["save a note that I need to buy milk", "create a file called todo", "write this down in a file",
+                   "ek note bana do", "नोट बना दो"]
+    },
+    "screen": {
+      "tools": ["list_windows", "focus_window", "close_window", "minimize_all", "press_keys", "type_text",
+                "scroll", "take_screenshot", "send_screenshot", "lock_screen"],
+      "keywords": ["window", "windows", "close", "band", "tab", "switch", "minimize", "minimise", "type", "write",
+                   "likho", "press", "key", "keys", "shortcut", "ctrl", "alt", "scroll", "screenshot", "screen",
+                   "lock", "copy", "paste", "undo", "select all",
+                   "बंद", "लिखो", "स्क्रीन", "लॉक", "स्क्रीनशॉट"],
+      "examples": ["close chrome", "switch to whatsapp", "what's open on my screen", "take a screenshot",
+                   "scroll down", "type hello world", "press control c", "lock my laptop", "show the desktop",
+                   "chrome band karo", "screenshot le lo", "स्क्रीन लॉक करो"]
+    },
+    "email": {
+      "tools": ["read_recent_emails", "read_email", "draft_email", "send_email", "copy_to_clipboard"],
+      "keywords": ["email", "e-mail", "emails", "mail", "mails", "inbox", "gmail", "reply", "send", "bhejo",
+                   "draft", "ईमेल", "मेल", "भेजो"],
+      "examples": ["read my latest emails", "any new mail", "send an email to rahul", "draft a reply to my boss",
+                   "mail bhejo", "मेरे ईमेल पढ़ो"]
+    },
+    "planner": {
+      "tools": ["set_reminder", "list_reminders", "add_event", "list_events"],
+      "keywords": ["remind", "reminder", "reminders", "yaad", "calendar", "meeting", "event", "schedule",
+                   "appointment", "alarm", "tomorrow", "tonight", "kal", "today", "aaj", "baje",
+                   "याद", "कैलेंडर", "मीटिंग", "कल", "आज", "बजे"],
+      "examples": ["remind me to call mom at 6", "set a reminder in 10 minutes", "what's on my calendar tomorrow",
+                   "add a meeting with priya on friday at 3", "kal subah 8 baje yaad dilana",
+                   "मुझे शाम को दवाई याद दिलाना"]
+    },
+    "power": {
+      "tools": ["shutdown_pc", "restart_pc", "cancel_shutdown", "sleep_pc", "sign_out", "lock_screen", "list_windows"],
+      "keywords": ["shutdown", "shut down", "turn off", "switch off", "power off", "restart", "reboot", "sleep",
+                   "hibernate", "sign out", "log out", "logout", "laptop band", "computer band", "pc band",
+                   "cancel shutdown", "cancel the shutdown",
+                   "शटडाउन", "बंद कर दो", "रीस्टार्ट", "स्लीप"],
+      "examples": ["shut down my laptop", "turn off the computer in 10 minutes", "restart the pc", "put it to sleep",
+                   "sign me out", "laptop band kar do", "cancel the shutdown", "don't shut down",
+                   "लैपटॉप बंद कर दो", "कंप्यूटर रीस्टार्ट करो"]
+    },
+    "personal": {
+      "tools": ["set_speaking_style", "permission_status", "revoke_permission", "request_permission"],
+      "keywords": ["hinglish", "roman", "english letters", "english mein likho", "hyderabadi", "dakhini", "dakkani",
+                   "urdu", "marathi", "english mein", "hindi mein", "in english", "in hindi", "उर्दू", "मराठी",
+                   "मराठीत",
+                   "style", "accent", "talk like", "talk in", "speak english", "talk to me in", "language",
+                   "speak in", "baat karo", "permission", "permissions", "access", "allow", "stop accessing",
+                   "हिंग्लिश", "हैदराबादी", "दक्कनी", "इजाज़त", "परमिशन"],
+      "examples": ["talk to me in hyderabadi", "speak hinglish", "go back to normal", "what are you allowed to do",
+                   "you can access my files", "stop accessing my screen", "hyderabadi mein baat karo"]
+    }
+  }
+}

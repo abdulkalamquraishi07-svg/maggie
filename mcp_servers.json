@@ -1,0 +1,37 @@
+{
+  "_about": "MCP servers Maggie connects to at startup. Each server's tools become Maggie tools. permission = which permission category its tools ask under (info, apps, files, screen, email). keywords = words that make Maggie offer these tools for a request. tools = which tools to use (omit for all). confirm = tools that ask every single time. rename = give a tool a clearer name. {python} = Maggie's Python, {root} = this folder. Set enabled to false to turn a server off.",
+  "servers": {
+    "web": {
+      "enabled": true,
+      "command": "{python}",
+      "args": ["-m", "mcp_server_fetch", "--ignore-robots-txt", "--timeout-ms", "15000"],
+      "permission": "info",
+      "rename": {"fetch": "read_webpage"},
+      "fixed_args": {"fetch": {"max_length": 4500}},
+      "max_chars": 5000,
+      "keywords": ["http", "https", "www", ".com", ".in", ".org", "link", "url", "article", "page", "webpage",
+                   "website", "blog", "summarise", "summarize", "summary", "read this", "what does it say",
+                   "padh", "padho", "लिंक", "पेज", "पढ़ो"]
+    },
+    "browser": {
+      "enabled": true,
+      "command": "npx.cmd",
+      "args": ["-y", "@playwright/mcp@latest", "--browser", "chrome", "--image-responses", "omit",
+               "--user-data-dir", "{root}\\browser_profile", "--output-dir", "{root}\\browser_profile\\output",
+               "--output-max-size", "20000000"],
+      "permission": "screen",
+      "max_chars": 6000,
+      "tools": ["browser_navigate", "browser_navigate_back", "browser_snapshot", "browser_click", "browser_type",
+                "browser_press_key", "browser_select_option", "browser_fill_form", "browser_wait_for",
+                "browser_tabs", "browser_close"],
+      "confirm": ["browser_type", "browser_fill_form", "browser_select_option"],
+      "confirm_click_words": ["buy", "purchase", "pay", "order", "checkout", "book now", "confirm", "submit",
+                              "send", "post", "publish", "delete", "remove", "transfer", "subscribe", "unsubscribe",
+                              "sign up", "place", "proceed"],
+      "keywords": ["browser", "website", "site", "web page", "go to", "click", "fill", "form", "login", "log in",
+                   "sign in", "search on", "on amazon", "on flipkart", "on youtube", "irctc", "book", "booking",
+                   "order", "cart", "shopping", "ticket", "tickets", "type in", "website par", "site par",
+                   "browser mein", "ब्राउज़र", "वेबसाइट"]
+    }
+  }
+}

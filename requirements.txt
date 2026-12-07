@@ -1,0 +1,37 @@
+# Install PyTorch with GPU support first (see README), then: pip install -r requirements.txt
+# AI and speech
+openai>=1.40          # client for Groq's OpenAI-compatible API
+coqui-tts>=0.24       # local voice cloning (XTTS-v2)
+six                   # needed by coqui-tts
+openwakeword>=0.6     # free local wake word
+onnxruntime
+scikit-learn          # personal wake word training (train_wake_word.bat)
+# Audio
+sounddevice
+soundfile
+numpy
+scipy
+# Windows control
+keyboard
+pycaw
+comtypes
+pywin32               # the File Explorer selection for the PDF and photo helpers
+pillow
+# WhatsApp Desktop control (Windows UI Automation)
+uiautomation
+# MCP tool servers (mcp_servers.json); the browser server also needs Node.js
+mcp
+mcp-server-fetch
+# Laptop health, documents, Google Calendar + Gmail
+psutil
+pypdf
+python-docx
+fastembed
+google-api-python-client
+google-auth-oauthlib
+# LinkedIn post slides (editable PowerPoint)
+python-pptx>=1.0
+# Web and config
+httpx
+ddgs
+python-dotenv
