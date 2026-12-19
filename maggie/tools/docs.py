@@ -16,6 +16,9 @@ from ..registry import S, tool
 
 INDEX_DB = config.ROOT / "docs_index.db"
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# The model's files (about 245 MB) are kept in Maggie's own folder. fastembed's default is Windows' Temp folder, which
+# Windows clears now and then, and the model had to be downloaded again (it happened on 19 Dec 2026).
+MODEL_DIR = config.ROOT / "cache" / "fastembed"
 TYPES = {".pdf", ".docx", ".txt", ".md", ".rtf", ".csv"}
 MAX_FILE_MB = 30
 MAX_FILES = 3000
@@ -42,7 +45,7 @@ def _embed(texts: list[str]) -> np.ndarray:
     if _model is None:
         from fastembed import TextEmbedding
 
-        _model = TextEmbedding(MODEL, threads=2)
+        _model = TextEmbedding(MODEL, threads=2, cache_dir=str(MODEL_DIR))
     v = np.array(list(_model.embed(texts, batch_size=16)), dtype=np.float32)
     return v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-8)
 
