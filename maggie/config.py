@@ -38,10 +38,12 @@ LLM_FALLBACK_MODELS = _list("LLM_FALLBACK_MODEL", "openai/gpt-oss-20b,qwen/qwen3
 # Free Gemini models; Flash-Lite has the highest free daily allowance. Missing models are skipped automatically.
 GEMINI_MODELS = _list("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash")
 # NVIDIA's free API catalog (build.nvidia.com). Its terms make it for trying models out; it allows 40 requests a minute
-# (no token limits, unlike Groq), and models there are retired often. Nemotron 3 Ultra passed Maggie's tests;
-# Nemotron 3.5 Lightning was left out because it made up WhatsApp messages.
+# (no token limits, unlike Groq), and models there are retired often. Nemotron 3 Ultra and Thinking Machines'
+# Inkling 2 Mini passed Maggie's tests; in Dec 2026 Inkling started talking sooner (about 1 s) and kept her "ask
+# when" rule for shutting down. Nemotron 3.5 Lightning was left out because it made up WhatsApp messages, and
+# Inkling 2 Small because it took 20 to 66 s a reply.
 NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY", "").strip()
-NVIDIA_MODELS = _list("NVIDIA_MODELS", "nvidia/nemotron-3-ultra-550b-a55b")
+NVIDIA_MODELS = _list("NVIDIA_MODELS", "nvidia/nemotron-3-ultra-550b-a55b,thinkingmachines/inkling-2-mini")
 # Looks at pictures for "describe my screen" when Gemini is busy or out of free requests (the user chose this).
 NVIDIA_VISION_MODELS = _list("NVIDIA_VISION_MODELS", "nvidia/nemotron-3.5-super-vl-120b-a12b")
 LLM_API_KEY = GROQ_API_KEY or GEMINI_API_KEY or OPENAI_API_KEY or NVIDIA_API_KEY  # "is any AI configured?"

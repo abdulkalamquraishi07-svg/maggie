@@ -266,6 +266,7 @@ class Brain:
         self.lock = threading.Lock()  # one request at a time (voice and typed commands share the brain)
         self.last_tools: set[str] = set()  # tools that ran for the latest request
         self._job = "voice"  # which models go first for the current request (clients.JOBS)
+        self._skip: set[str] = set()  # models that sent an empty reply during the current request
 
     def _system(self) -> dict:
         facts = all_facts()
@@ -326,6 +327,8 @@ class Brain:
         schemas = tool_router.select(user_text, recent, TOOLS)  # only the tools this request needs
         spoken, used, seen = [], [], []  # used: (tool, args, confirm_needed, ok)
         retries = 0  # attempts redone because the AI called a tool that wasn't offered
+        empties = 0  # attempts redone because a model sent back nothing at all
+        self._skip = set()
         long_ok = is_poetry_request(user_text) or bool(_WANTS_DETAIL.search(user_text))
 
         def speak_part(s):
@@ -394,6 +397,14 @@ class Brain:
                 return " ".join(spoken)
             if buf.strip():
                 held.append(buf.strip())
+            if not calls and not content.strip():  # nothing said and nothing done: a failed reply, not an answer
+                if empties < 2:
+                    empties += 1
+                    self._skip.add(route.name)  # the next model answers instead, for the rest of this request
+                    print(f"({route.name} sent an empty reply, trying the next model)", flush=True)
+                    continue
+                content = "Done." if self.last_tools else "Sorry, something went wrong. Please ask again."
+                held = [content]
             if not calls:
                 for s in held:  # a normal reply: say it
                     speak_part(s)
@@ -451,7 +462,7 @@ class Brain:
         """
         last, told, too_big, big_err = None, False, set(), None
         for attempt in range(4):
-            routes = [r for r in clients.available(self._job) if r.name not in too_big]
+            routes = [r for r in clients.available(self._job) if r.name not in too_big and r.name not in self._skip]
             if not routes:
                 break
             if attempt:

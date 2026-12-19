@@ -27,6 +27,8 @@ class Route:
 
     def extra(self) -> dict:
         """Provider-specific options: keep 'thinking' short so replies come fast."""
+        if "inkling" in self.model:  # Inkling ignores Nemotron's switch below (it thought for up to 16 s with it)
+            return {"reasoning_effort": "minimal"}
         if self.provider == "nvidia":  # Nemotron: no thinking, straight to the answer (0.7 s instead of 1.4 s)
             return {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
         if "gpt-oss" in self.model:
@@ -91,10 +93,12 @@ def vision_routes() -> list[Route]:
 # doesn't list come after, in the usual order, so no job runs out of backups. Every model has its own free daily
 # allowance, so giving jobs different first choices keeps the best model free for live voice.
 ULTRA = "nvidia/nemotron-3-ultra-550b-a55b"  # NVIDIA: slower to start (about 3 s) but no per-minute token limit
+INKLING = "thinkingmachines/inkling-2-mini"  # NVIDIA too: a much smaller model that starts talking in about 1 s
 JOBS = {
-    # voice, phone and typed requests: Groq's best first; Nemotron next, so requests too big for Groq or arriving
-    # while Groq's per-minute allowance is used up still get a strong model
-    "voice": ["openai/gpt-oss-120b", ULTRA, "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "gemini"],
+    # voice, phone and typed requests: Groq's best first. Requests too big for Groq or arriving while its per-minute
+    # allowance is used up go to NVIDIA: Inkling 2 Mini first because it starts talking sooner, then Nemotron 3 Ultra.
+    # Background work below keeps Ultra first: it's far bigger and knows more facts.
+    "voice": ["openai/gpt-oss-120b", INKLING, ULTRA, "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "gemini"],
     "poetry": ["qwen/qwen3.8-27b", ULTRA, "openai/gpt-oss-120b"],  # shayari and poems: no tools needed
     "plan": ["openai/gpt-oss-20b", ULTRA, "qwen/qwen3.8-27b", "gemini", "openai/gpt-oss-120b"],  # a task's checklist
     # Research steps list tools as text; gpt-oss then tries a real tool call, which Groq rejects ("Tool choice is
@@ -189,7 +193,7 @@ def complete(messages, temperature=0.3, max_tokens=1200, job: str = "voice") -> 
 
     from . import usage
 
-    last = None
+    last, empty = None, False
     timeout = 90 if job in BACKGROUND_JOBS else 25  # a long report can take a while; a voice reply can't
     for route in available(job):
         try:
@@ -197,7 +201,12 @@ def complete(messages, temperature=0.3, max_tokens=1200, job: str = "voice") -> 
                 model=route.model, messages=messages, temperature=temperature, max_tokens=max_tokens, **route.extra())
             tokens = getattr(getattr(r, "usage", None), "total_tokens", 0) or len(str(messages)) // 4 + max_tokens
             usage.record(route.name, tokens)
-            return r.choices[0].message.content or ""
+            text = r.choices[0].message.content or ""
+            if not text.strip():  # a failed reply (e.g. it only thought), not an answer: give the next model a go
+                empty = True
+                print(f"({route.name} sent an empty reply, trying the next model)", flush=True)
+                continue
+            return text
         except RateLimitError as e:
             last = e
             usage.calibrate_from_error(route.name, str(e))
@@ -223,6 +232,8 @@ def complete(messages, temperature=0.3, max_tokens=1200, job: str = "voice") -> 
             if e.status_code != 413:
                 raise
             print(f"({route.name}: request too big for its per-minute limit, trying the next model)", flush=True)
+    if empty:
+        return ""  # every model that answered sent nothing: the caller handles that, as it always has
     if last is not None and available(job):
         raise last  # a model is free but erroring right now; the caller waits and retries
     raise AllModelsBusy()

@@ -45,9 +45,11 @@ Gemini). The voice, the wake word and the document index run on your own laptop.
   doesn't recognise still gets every tool, and a request too big for one model goes to the next.
 - **A model order for each job.** `JOBS` in `clients.py` sets which models each kind of work tries first: voice
   replies, planning, research steps, reports, job digests, application kits, LinkedIn drafts and the public
-  assistant. The models are Groq's gpt-oss-120b, gpt-oss-20b and Qwen 3.8 27B, NVIDIA's Nemotron 3 Ultra and
-  Google's Gemini, all through OpenAI-compatible APIs. Maggie tracks each model's free allowance, skips a model that
-  hit its daily limit until it resets, and moves a request that's too large for one model to the next.
+  assistant. The models are Groq's gpt-oss-120b, gpt-oss-20b and Qwen 3.8 27B, Inkling 2 Mini (by Thinking Machines)
+  and Nemotron 3 Ultra on NVIDIA, and Google's Gemini, all through OpenAI-compatible APIs. When a voice request is
+  too big for Groq or Groq is busy, Inkling 2 Mini answers first, because it starts talking in about a second.
+  Maggie tracks each model's free allowance, skips a model that hit its daily limit until it resets, and moves a
+  request that's too large for one model, or a reply that comes back empty, to the next.
 - **Permissions.** Every tool has a category that is allowed, asked about the first time, or denied. The AI can turn
   access off but can never grant it: only your own answer does. Shutting down, sending, typing for you, closing
   windows and browser forms ask every single time.
@@ -62,7 +64,8 @@ Gemini). The voice, the wake word and the document index run on your own laptop.
 
 ## Built with
 
-Python 3.12 · Groq (Whisper, gpt-oss, Qwen), NVIDIA (Nemotron) and Google Gemini through OpenAI-compatible APIs ·
+Python 3.12 · Groq (Whisper, gpt-oss, Qwen), NVIDIA (Inkling 2 Mini, Nemotron) and Google Gemini through
+OpenAI-compatible APIs ·
 Coqui XTTS-v2 for the cloned voice · openWakeWord, plus a scikit-learn classifier for the custom "Hey Maggie" ·
 fastembed (multilingual MiniLM) and SQLite for document search · Model Context Protocol (mcp-server-fetch and
 Playwright MCP) · Telegram Bot API · Windows UI Automation (WhatsApp) and Windows OCR · Pillow and python-pptx for
